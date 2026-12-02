@@ -23,15 +23,12 @@ https://raw.githubusercontent.com/forfed54-max/firme/main/<percorso-del-file>
 
 | Branch | Stato |
 |---|---|
-| `main` | Branch di riferimento, **il più completo**. Tutti i link delle firme puntano qui. |
-| `ccr-60261a09-4zmt82` | Branch tecnico creato dalla prima sessione di lavoro. Tutto il suo contenuto è anche su `main`. |
+| `main` | **Branch predefinito** (impostato dall'utente il 2 dicembre 2026). Tutti i link delle firme puntano qui. |
+| `ccr-60261a09-4zmt82` | Branch tecnico della prima sessione di lavoro, identico a `main`. Non serve più e si può eliminare. |
 
-**Da fare a cura dell'utente (al 2 dicembre 2026 non ancora fatto):**
+L'utente aveva già eliminato `ccr-60261a09-4zmt82`, ma Claude l'ha ricreato per errore caricando questo file, e da questa sessione non può eliminarlo (la cancellazione dei branch è bloccata).
 
-1. Impostare `main` come branch predefinito: GitHub → repository → **Settings** → **General** → sezione **Default branch** → icona con le due frecce → scegliere `main` → **Update** → confermare.
-2. Dopo, eliminare il branch `ccr-60261a09-4zmt82`: pagina del repository → selettore dei branch → **View all branches** → icona del cestino accanto al branch.
-
-I link delle firme contengono già `main`, quindi queste operazioni non li rompono.
+**Da fare a cura dell'utente (facoltativo):** eliminare di nuovo `ccr-60261a09-4zmt82` dalla pagina del repository → selettore dei branch → **View all branches** → icona del cestino accanto al branch. Contiene solo cose già presenti su `main`.
 
 ## 3. Struttura del repository
 
@@ -130,7 +127,7 @@ Aggiunta il 20 novembre 2026 in un'altra sessione di lavoro (commit "Aggiungi ca
 ## 7. Come lavorare sul repository (note per chi riprende)
 
 - Lavorare sempre partendo dall'ultima versione di `main`: `git fetch origin && git merge --ff-only origin/main`. `main` può ricevere commit anche da altre sessioni, come è successo con `montorfano/`.
-- Per pubblicare: `git push origin HEAD:main`. Finché esiste il branch tecnico, aggiornarlo con `git push origin HEAD:ccr-60261a09-4zmt82`, oppure lasciarlo com'è se l'utente decide di eliminarlo.
+- Per pubblicare: `git push origin HEAD:main`. **Non** pushare sul branch `ccr-60261a09-4zmt82`: è da eliminare e un push lo ricreerebbe.
 - Dopo ogni caricamento, verificare che i link rispondano `200`:
   ```bash
   curl -s -o /dev/null -w "%{http_code}\n" https://raw.githubusercontent.com/forfed54-max/firme/main/<percorso>
@@ -142,6 +139,6 @@ Aggiunta il 20 novembre 2026 in un'altra sessione di lavoro (commit "Aggiungi ca
 
 ## 8. Punti aperti
 
-- [ ] L'utente deve impostare `main` come branch predefinito su GitHub (al 2 dicembre 2026 è ancora `ccr-60261a09-4zmt82`); in alternativa può chiedere a Claude di farlo.
-- [ ] Facoltativo: dopo il punto precedente, eliminare il branch `ccr-60261a09-4zmt82`.
+- [x] `main` impostato come branch predefinito (fatto dall'utente).
+- [ ] Facoltativo: l'utente può eliminare di nuovo il branch `ccr-60261a09-4zmt82`.
 - Nessuna altra richiesta in sospeso: le icone azzurre SIRIO sono confermate dall'utente.
